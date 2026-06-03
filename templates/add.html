@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Items</title>
+
+ <link  rel="stylesheet" href="{%static 'css/style.css'%}">
+</head>
+<body>
+
+    <div class="container">
+
+        <h2>Add Item</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <label>Name</label>
+            <input type="text" name="name" required>
+
+            <label>Brand</label>
+            <input type="text" name="brand" required>
+
+            <label>Price</label>
+            <input type="number" name="price" required>
+
+            <label>Description</label>
+            <input type="text" name="descriptions" required>
+
+            <label>Image</label>
+            <input type="file" name="image">
+
+            <label>Stock</label>
+            <input type="number" name="stock" required>
+
+            <button type="submit">Add Item</button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

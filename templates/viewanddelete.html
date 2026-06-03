@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ item.name }}</title>
+
+    <link rel="stylesheet" href="{% static 'css/style2.css' %}">
+
+</head>
+<body>
+
+    <div class="details-container">
+
+        <div class="details-card">
+
+            {% if catalog.image %}
+            <img src="{{ catalog.image.url }}" alt="{{ catalog.name }}">
+            {% else %}
+            <img src="{% static 'images/noimage.png' %}" alt="No Image">
+            {% endif %}
+
+            <h1>{{ catalog.name }}</h1>
+
+            <p><strong>Brand :</strong> {{ catalog.brand }}</p>
+
+            <p class="price">₹ {{ catalog.price }}</p>
+
+            <p class="desc">{{ catalog.descriptions }}</p>
+
+            <p class="stock">Stock : {{ catalog.stock }}</p>
+
+            <div class="btn-group">
+
+                <a href="{% url 'update' catalog.id %}" class="btn update-btn">
+                    Update
+                </a>
+
+                <a href="{% url 'delete' catalog.id %}" class="btn delete-btn">
+                    Delete
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
